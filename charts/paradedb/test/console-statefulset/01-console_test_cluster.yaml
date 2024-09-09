@@ -1,0 +1,11 @@
+type: paradedb
+mode: standalone
+version:
+  postgresql: "19"
+  paradedb: "0.28.0"
+cluster:
+  instances: 1
+  console:
+    enabled: true
+backups:
+  enabled: false
