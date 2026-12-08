@@ -70,6 +70,8 @@ cnpg/cloudnative-pg
 > When deploying a cluster with more than one instance, you must use `type: paradedb-enterprise` to enable replication of ParadeDB indexes across instances.
 > Using ParadeDB Enterprise requires an access token. To request one, please [contact sales](mailto:sales@paradedb.com).
 
+New clusters default to PostgreSQL 19. When upgrading the chart for an existing cluster, set `version.postgresql` to its current major version unless you are performing a PostgreSQL major upgrade.
+
 Create a `values.yaml` and configure it to your requirements. Here is a basic example:
 
 ```yaml
@@ -78,7 +80,7 @@ mode: standalone
 
 version:
   # -- PostgreSQL major version to use
-  postgresql: "18"
+  postgresql: "19"
   # -- ParadeDB version to use
   paradedb: "0.28.0"
 

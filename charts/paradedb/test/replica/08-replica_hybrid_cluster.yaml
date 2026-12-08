@@ -1,7 +1,7 @@
 type: paradedb-enterprise
 mode: replica
 version:
-  major: "18"
+  postgresql: "19"
   paradedb: "0.28.0"
 cluster:
   instances: 1

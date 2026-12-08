@@ -1631,7 +1631,7 @@
           "type": "string"
         },
         "postgresql": {
-          "default": "18",
+          "default": "19",
           "description": "PostgreSQL major version to use",
           "type": "string"
         }
