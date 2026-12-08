@@ -6,7 +6,7 @@ The ParadeDB Helm Chart is based on the official [CloudNativePG Helm Chart](http
 
 Kubernetes, and specifically the CloudNativePG operator, is the recommended approach for deploying ParadeDB in production, with high availability. ParadeDB also provides a [Docker image](https://hub.docker.com/r/paradedb/paradedb) and [prebuilt binaries](https://github.com/paradedb/paradedb/releases) for Debian, Ubuntu, Red Hat Enterprise Linux, and macOS.
 
-The ParadeDB Helm Chart supports Postgres 15+ and ships with Postgres 18 by default.
+The ParadeDB Helm Chart supports Postgres 15+ and ships with Postgres 19 by default.
 
 The chart is also available on [Artifact Hub](https://artifacthub.io/packages/helm/paradedb/paradedb).
 
