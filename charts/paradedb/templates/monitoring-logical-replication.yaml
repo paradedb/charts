@@ -31,7 +31,11 @@ data:
              , latest_end_time
              {{- if ge $pgVersion 15 }}
              , apply_error_count
-             , sync_error_count
+             {{- if ge $pgVersion 19 }}
+             , sss.sync_table_error_count AS sync_error_count
+             {{- else }}
+             , sss.sync_error_count
+             {{- end }}
              , stats_reset
              {{- end }}
              , ss.pid
