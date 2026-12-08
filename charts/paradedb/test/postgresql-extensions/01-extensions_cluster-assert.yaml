@@ -7,7 +7,7 @@ spec:
     extensions:
       - name: pgvector
         image:
-          reference: ghcr.io/cloudnative-pg/pgvector:0.8.1-18-trixie
+          reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-19-trixie
           pullPolicy: IfNotPresent
 status:
   readyInstances: 1

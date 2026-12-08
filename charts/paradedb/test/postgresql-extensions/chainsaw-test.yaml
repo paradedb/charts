@@ -41,7 +41,7 @@ spec:
               ref=$(kubectl get pod --namespace $NAMESPACE extensions-cluster-1 \
                 -o jsonpath='{.spec.volumes[?(@.name=="ext-pgvector")].image.reference}')
               echo "extension image volume: $ref"
-              test "$ref" = "ghcr.io/cloudnative-pg/pgvector:0.8.1-18-trixie"
+              test "$ref" = "ghcr.io/cloudnative-pg/pgvector:0.8.7-19-trixie"
               kubectl exec --namespace $NAMESPACE extensions-cluster-1 -c postgres -- \
                 psql -U postgres -d app -v ON_ERROR_STOP=1 -Atc "CREATE EXTENSION vector;"
               out=$(kubectl exec --namespace $NAMESPACE extensions-cluster-1 -c postgres -- \
