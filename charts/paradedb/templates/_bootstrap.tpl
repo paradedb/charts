@@ -10,25 +10,16 @@ bootstrap:
     {{- if .Values.cluster.initdb.owner }}
     owner: {{ tpl .Values.cluster.initdb.owner . }}
     {{- end }}
+    {{- with .Values.cluster.initdb.postInitSQL }}
     postInitSQL:
-      {{- if or (eq .Values.type "paradedb") (eq .Values.type "paradedb-enterprise") }}
-      - CREATE EXTENSION IF NOT EXISTS pg_cron;
+      {{- range . }}
+      {{- printf "- %s" . | nindent 6 }}
       {{- end }}
-      {{- with .Values.cluster.initdb }}
-        {{- range .postInitSQL }}
-          {{- printf "- %s" . | nindent 6 }}
-        {{- end -}}
-      {{- end }}
+    {{- end }}
     {{- if or (eq .Values.type "paradedb") (eq .Values.type "paradedb-enterprise") (not (empty .Values.cluster.initdb.postInitApplicationSQL)) }}
     postInitApplicationSQL:
       {{- if or (eq .Values.type "paradedb") (eq .Values.type "paradedb-enterprise") }}
-      - CREATE EXTENSION IF NOT EXISTS vector;
       - CREATE EXTENSION IF NOT EXISTS pg_search;
-      - CREATE EXTENSION IF NOT EXISTS pg_ivm;
-      - CREATE EXTENSION IF NOT EXISTS postgis;
-      - CREATE EXTENSION IF NOT EXISTS postgis_topology;
-      - CREATE EXTENSION IF NOT EXISTS fuzzystrmatch;
-      - CREATE EXTENSION IF NOT EXISTS postgis_tiger_geocoder;
       {{- if .Values.cluster.monitoring.instrumentation.pgStatStatements }}
       - CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
       {{- end }}
@@ -43,13 +34,7 @@ bootstrap:
     {{- if or (eq .Values.type "paradedb") (eq .Values.type "paradedb-enterprise") (not (empty .Values.cluster.initdb.postInitTemplateSQL)) }}
     postInitTemplateSQL:
       {{- if or (eq .Values.type "paradedb") (eq .Values.type "paradedb-enterprise") }}
-      - CREATE EXTENSION IF NOT EXISTS vector;
       - CREATE EXTENSION IF NOT EXISTS pg_search;
-      - CREATE EXTENSION IF NOT EXISTS pg_ivm;
-      - CREATE EXTENSION IF NOT EXISTS postgis;
-      - CREATE EXTENSION IF NOT EXISTS postgis_topology;
-      - CREATE EXTENSION IF NOT EXISTS fuzzystrmatch;
-      - CREATE EXTENSION IF NOT EXISTS postgis_tiger_geocoder;
       {{- if .Values.cluster.monitoring.instrumentation.pgStatStatements }}
       - CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
       {{- end }}
@@ -95,13 +80,7 @@ bootstrap:
       {{- end }}
       postImportApplicationSQL:
         {{- if or (eq .Values.type "paradedb") (eq .Values.type "paradedb-enterprise") }}
-        - CREATE EXTENSION IF NOT EXISTS vector;
         - CREATE EXTENSION IF NOT EXISTS pg_search;
-        - CREATE EXTENSION IF NOT EXISTS pg_ivm;
-        - CREATE EXTENSION IF NOT EXISTS postgis;
-        - CREATE EXTENSION IF NOT EXISTS postgis_topology;
-        - CREATE EXTENSION IF NOT EXISTS fuzzystrmatch;
-        - CREATE EXTENSION IF NOT EXISTS postgis_tiger_geocoder;
         {{- if .Values.cluster.monitoring.instrumentation.pgStatStatements }}
         - CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
         {{- end }}
