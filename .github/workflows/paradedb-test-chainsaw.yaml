@@ -80,7 +80,7 @@ jobs:
           helm repo add cnpg https://cloudnative-pg.github.io/charts
           helm upgrade --install plugin-barman-cloud \
             --namespace cnpg-system \
-            --version 0.7.1 \
+            --version 0.9.0 \
             cnpg/plugin-barman-cloud
 
       - name: Install Prometheus CRDs
