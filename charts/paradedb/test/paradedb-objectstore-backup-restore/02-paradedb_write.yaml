@@ -21,7 +21,7 @@ spec:
             set -e
             apk --no-cache add postgresql-client
             psql -v ON_ERROR_STOP=1 "$DB_URI" <<-EOSQL
-              CALL paradedb.create_paradedb_test_table(
+              CALL pdb.create_paradedb_test_table(
                 schema_name => 'public',
                 table_name => 'mock_items_paradedb_objectstore_backup_restore'
               );
