@@ -21,7 +21,7 @@ cluster:
     extensions:
       - name: pgvector
         image:
-          reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-19-trixie
+          reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-19-trixie
           pullPolicy: IfNotPresent
 
 backups:
