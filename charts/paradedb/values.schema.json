@@ -1626,7 +1626,7 @@
     "version": {
       "properties": {
         "paradedb": {
-          "default": "0.28.0",
+          "default": "0.28.1",
           "description": "ParadeDB version to use",
           "type": "string"
         },

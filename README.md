@@ -80,7 +80,7 @@ version:
   # -- PostgreSQL major version to use
   postgresql: "19"
   # -- ParadeDB version to use
-  paradedb: "0.28.0"
+  paradedb: "0.28.1"
 
 cluster:
   instances: 1
