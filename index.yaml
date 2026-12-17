@@ -2,6 +2,36 @@ apiVersion: v1
 entries:
   paradedb:
   - apiVersion: v2
+    appVersion: 0.28.2
+    created: "2026-12-17T22:14:12.766095592Z"
+    description: Deploys and manages a ParadeDB CloudNativePG cluster and its associated
+      resources.
+    digest: 9c632b57ca14d0331f2c103c9d2663f23197ac1b19f05034a27fe3f30b4bb1e5
+    home: https://paradedb.com
+    icon: https://raw.githubusercontent.com/paradedb/paradedb/main/docs/logo/light.svg
+    keywords:
+    - paradedb
+    - pg_search
+    - postgresql
+    - postgres
+    - database
+    - full-text
+    - analytics
+    - vector
+    - zero-etl
+    kubeVersion: '>=1.29.0-0'
+    maintainers:
+    - email: support@paradedb.com
+      name: ParadeDB
+      url: https://paradedb.com
+    name: paradedb
+    sources:
+    - https://github.com/paradedb/charts
+    type: application
+    urls:
+    - https://github.com/paradedb/charts/releases/download/paradedb-0.19.38/paradedb-0.19.38.tgz
+    version: 0.19.38
+  - apiVersion: v2
     appVersion: 0.28.1
     created: "2026-12-16T15:14:27.412395972Z"
     description: Deploys and manages a ParadeDB CloudNativePG cluster and its associated
@@ -8088,4 +8118,4 @@ entries:
     urls:
     - https://github.com/paradedb/charts/releases/download/paradedb-0.8.0/paradedb-0.8.0.tgz
     version: 0.8.0
-generated: "2026-12-16T15:14:27.412961482Z"
+generated: "2026-12-17T22:14:12.767243579Z"
