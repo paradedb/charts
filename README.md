@@ -11,7 +11,9 @@
   <a href="https://paradedb.com">Website</a> &bull;
   <a href="https://docs.paradedb.com">Docs</a> &bull;
   <a href="https://join.slack.com/t/paradedbcommunity/shared_invite/zt-32abtyjg4-yoYoi~RPh9MSW8tDbl0BQw">Community</a> &bull;
-  <a href="https://paradedb.com/blog/">Blog</a> &bull;
+  <a href="https://paradedb.com/blog/">Blog</a>
+</h3>
+
 ---
 
 [![Publish Helm Chart](https://github.com/paradedb/charts/actions/workflows/paradedb-publish-chart.yml/badge.svg)](https://github.com/paradedb/charts/actions/workflows/paradedb-publish-chart.yml)
@@ -25,7 +27,7 @@
 
 The [ParadeDB](https://github.com/paradedb/paradedb) Helm Chart is based on the official [CloudNativePG Helm Chart](https://cloudnative-pg.io/). CloudNativePG is a Kubernetes operator that manages the full lifecycle of a highly available PostgreSQL database cluster with a primary/standby architecture using Postgres streaming (physical) replication.
 
-Kubernetes, and specifically the CloudNativePG operator, is the recommended approach for deploying ParadeDB in production, with high availability. ParadeDB also provides a [Docker image](https://hub.docker.com/r/paradedb/paradedb) and [prebuilt binaries](https://github.com/paradedb/paradedb/releases) for Debian, Ubuntu, Red Hat Enterprise Linux, and macOS.
+For high availability when self-hosting ParadeDB, we recommend Kubernetes with the CloudNativePG operator. ParadeDB also provides a [Docker image](https://hub.docker.com/r/paradedb/paradedb) and [prebuilt binaries](https://github.com/paradedb/paradedb/releases) for Debian, Ubuntu, Red Hat Enterprise Linux, and macOS.
 
 The ParadeDB Helm Chart supports Postgres 14+ and ships with Postgres 17 by default.
 
@@ -35,13 +37,11 @@ The chart is also available on [Artifact Hub](https://artifacthub.io/packages/he
 
 ## Usage
 
-### ParadeDB Bring-Your-Own-Cloud (BYOC)
+### Managed deployments
 
-The most reliable way to run ParadeDB in production is with ParadeDB BYOC, an end-to-end managed solution that runs in the customer’s cloud account. It deploys on managed Kubernetes services and uses the ParadeDB Helm Chart.
+For fully managed Postgres, we recommend [ParadeDB Cloud](https://www.paradedb.com/cloud) as your primary database. If you're on Amazon RDS or Google Cloud SQL, move application writes and search queries to the same ParadeDB Cloud cluster. You don't need a separate search database.
 
-ParadeDB BYOC includes built-in integration with managed PostgreSQL services, such as AWS RDS and GCP CloudSQL, via logical replication. It also provides monitoring, logging and alerting through Prometheus and Grafana. The ParadeDB team manages the underlying infrastructure and lifecycle of the cluster.
-
-You can read more about the optimal architecture for running ParadeDB in production [here](https://docs.paradedb.com/deploy/overview) and you can contact sales [here](mailto:sales@paradedb.com).
+If you need to run in your own cloud account, [ParadeDB BYOC](https://www.paradedb.com/docs/operate/deploy/byoc) lets the ParadeDB team deploy and manage your cluster there using this Helm chart.
 
 ### Self-Hosted
 
