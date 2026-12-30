@@ -38,13 +38,19 @@
 
 The ParadeDB Helm Chart is based on the official [CloudNativePG Helm Chart](https://cloudnative-pg.io/). CloudNativePG is a Kubernetes operator that manages the full lifecycle of a highly available PostgreSQL database cluster with a primary/standby architecture using Postgres streaming (physical) replication.
 
-Kubernetes, and specifically the CloudNativePG operator, is the recommended approach for deploying ParadeDB in production, with high availability. ParadeDB also provides a [Docker image](https://hub.docker.com/r/paradedb/paradedb) and [prebuilt binaries](https://github.com/paradedb/paradedb/releases) for Debian, Ubuntu, Red Hat Enterprise Linux, and macOS.
-
 The ParadeDB Helm Chart supports Postgres 15+ and ships with Postgres 19 by default.
 
 The chart is also available on [Artifact Hub](https://artifacthub.io/packages/helm/paradedb/paradedb).
 
 ## Usage
+
+### Managed deployments
+
+For fully managed Postgres, we recommend [ParadeDB Cloud](https://www.paradedb.com/cloud) as your primary database. If you're on Amazon RDS or Google Cloud SQL, move application writes and search queries to the same ParadeDB Cloud cluster. You don't need a separate search database.
+
+If you need to run in your own cloud account, [ParadeDB BYOC](https://www.paradedb.com/docs/operate/deploy/byoc) lets the ParadeDB team deploy and manage your cluster there using this Helm chart.
+
+### Self-Hosted
 
 First, install [Helm](https://helm.sh/docs/intro/install/). The following steps assume you have a Kubernetes cluster running v1.29+. If you are testing locally, we recommend using [Minikube](https://minikube.sigs.k8s.io/docs/start/).
 
